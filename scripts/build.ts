@@ -153,10 +153,10 @@ async function main() {
 }
 
 const [major] = process.versions.node.split('.').map(Number);
-if (major < 18) {
+if (major < 24) {
   console.error(
     chalk.red(
-      `Node 18+ is required to run this script. 'Looks like you're running ${process.versions.node}`,
+      `Node 24+ is required to run this script. 'Looks like you're running ${process.versions.node}`,
     ),
   );
   process.exit(1);
