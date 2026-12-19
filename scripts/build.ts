@@ -7,6 +7,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as prettier from 'prettier';
+import { nodeVersionError } from './node_version.js';
 
 const TYPES_MARKER = '/* TYPES GO HERE */';
 const TYPES_TEMPLATE = `const types = ${TYPES_MARKER} as const satisfies Readonly<{ [key: string]: string[] }>;
@@ -152,13 +153,9 @@ async function main() {
   ]);
 }
 
-const [major] = process.versions.node.split('.').map(Number);
-if (major < 18) {
-  console.error(
-    chalk.red(
-      `Node 18+ is required to run this script. 'Looks like you're running ${process.versions.node}`,
-    ),
-  );
+const versionError = nodeVersionError(process.versions.node);
+if (versionError) {
+  console.error(chalk.red(versionError));
   process.exit(1);
 }
 

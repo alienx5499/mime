@@ -29,4 +29,12 @@ echo "... cleanup"
 # Cleanup
 \rm -fr $TESTDIR
 
+echo "... writing coverage report (coverage/lcov.info, read by SonarQube)"
+cd $SCRIPT_DIR/..
+mkdir -p coverage
+node --test --enable-source-maps --experimental-test-coverage \
+  --test-coverage-include='dist/src/**' \
+  --test-coverage-include='dist/scripts/**' \
+  --test-reporter=lcov --test-reporter-destination=coverage/lcov.info
+
 echo "... done"
